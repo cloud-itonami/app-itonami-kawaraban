@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MirroredArticle } from './MirroredArticle.js';
+import type { NewsOutlet } from './NewsOutlet.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,25 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ActorWire {
+export namespace WireRoute {
   export type PropertyKeys =
+    | 'activeFlag'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastRoutedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'routeLabel'
     | 'sourceActor'
     | 'targetActor'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'wireProtocol';
+    | 'validationDigest';
 
   export interface Links {
-    readonly routedArticles: MirroredArticle.ObjectSet;
+    readonly feedingOutlet: $SingleLinkAccessor<NewsOutlet>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ActiveFlag'
+     */
+    readonly activeFlag: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,9 +82,21 @@ export namespace ActorWire {
     /**
      *   property status: active
      *
-     *   display name: 'LastRoutedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastRoutedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RouteLabel'
+     */
+    readonly routeLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -94,44 +121,38 @@ export namespace ActorWire {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WireProtocol'
-     */
-    readonly wireProtocol: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ActorWire, ActorWire.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<WireRoute, WireRoute.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ActorWire.Props = keyof ActorWire.Props,
-  > = $Osdk.Instance<ActorWire, OPTIONS, K>;
+    K extends keyof WireRoute.Props = keyof WireRoute.Props,
+  > = $Osdk.Instance<WireRoute, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ActorWire.Props = keyof ActorWire.Props,
+    K extends keyof WireRoute.Props = keyof WireRoute.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ActorWire extends $ObjectTypeDefinition {
+export interface WireRoute extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ActorWire';
+  apiName: 'WireRoute';
   primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ActorWire.ObjectSet;
-    props: ActorWire.Props;
-    linksType: ActorWire.Links;
-    strictProps: ActorWire.StrictProps;
+    objectSet: WireRoute.ObjectSet;
+    props: WireRoute.Props;
+    linksType: WireRoute.Links;
+    strictProps: WireRoute.StrictProps;
     requiredProps: 'entityId';
-    apiName: 'ActorWire';
-    description: 'A connective wire between Itonami-plane actors that routes attributed public events actor-to-actor without authoring source claims.';
-    displayName: 'Actor Wire';
+    apiName: 'WireRoute';
+    description: 'An actor-to-actor wire route in the Itonami operations plane, defining how kawaraban mirrors and forwards attributed public events to downstream actors.';
+    displayName: 'Wire Route';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,18 +160,30 @@ export interface ActorWire extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      routedArticles: $ObjectMetadata.Link<MirroredArticle, true>;
+      feedingOutlet: $ObjectMetadata.Link<NewsOutlet, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ActiveFlag'
+       */
+      activeFlag: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,9 +217,21 @@ export interface ActorWire extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastRoutedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastRoutedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RouteLabel'
+       */
+      routeLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -211,14 +256,8 @@ export interface ActorWire extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WireProtocol'
-       */
-      wireProtocol: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ActorWire';
+    rid: 'ri.WireRoute';
     status: 'ACTIVE';
     titleProperty: 'entityId';
     type: 'object';
@@ -226,13 +265,13 @@ export interface ActorWire extends $ObjectTypeDefinition {
   };
 }
 
-export const ActorWire = {
+export const WireRoute = {
   type: 'object',
-  apiName: 'ActorWire',
+  apiName: 'WireRoute',
   osdkMetadata: $osdkMetadata,
   primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ActorWire',
+    rid: 'ri.WireRoute',
   },
-} satisfies ActorWire & { internalDoNotUseMetadata: { rid: string } } as ActorWire;
+} satisfies WireRoute & { internalDoNotUseMetadata: { rid: string } } as WireRoute;

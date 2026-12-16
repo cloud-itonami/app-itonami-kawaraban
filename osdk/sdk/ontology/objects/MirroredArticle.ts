@@ -3,9 +3,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { NewsOutlet } from './NewsOutlet.js';
 import type { Section } from './Section.js';
-import type { DatomEntry } from './DatomEntry.js';
-import type { ActorWire } from './ActorWire.js';
-import type { PublicationAttestation } from './PublicationAttestation.js';
+import type { DatomLogEntry } from './DatomLogEntry.js';
+import type { AttestationRecord } from './AttestationRecord.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -23,6 +24,7 @@ export namespace MirroredArticle {
   export type PropertyKeys =
     | 'asOfTimestamp'
     | 'canonicalLink'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -30,16 +32,20 @@ export namespace MirroredArticle {
     | 'fairUseExcerpt'
     | 'governanceStatus'
     | 'headline'
-    | 'isVerified'
+    | 'ontologyVerificationState'
+    | 'outletId'
+    | 'repositoryAnchorId'
+    | 'sectionId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly attestations: PublicationAttestation.ObjectSet;
-    readonly datomEntries: DatomEntry.ObjectSet;
+    readonly attestations: AttestationRecord.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly classifyingSection: $SingleLinkAccessor<Section>;
+    readonly datomFacts: DatomLogEntry.ObjectSet;
     readonly publishingOutlet: $SingleLinkAccessor<NewsOutlet>;
-    readonly routingWire: $SingleLinkAccessor<ActorWire>;
-    readonly sectionAssignments: Section.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
@@ -55,6 +61,12 @@ export namespace MirroredArticle {
      *   display name: 'CanonicalLink'
      */
     readonly canonicalLink: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -100,9 +112,27 @@ export namespace MirroredArticle {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OutletId'
+     */
+    readonly outletId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SectionId'
+     */
+    readonly sectionId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -145,7 +175,7 @@ export interface MirroredArticle extends $ObjectTypeDefinition {
     strictProps: MirroredArticle.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MirroredArticle';
-    description: 'An append-only Datom-log entry mirroring a real-world news article: headline, canonical link, bounded fair-use excerpt, and originating outlet.';
+    description: 'An append-only Datom-log entry mirroring a real-world news article: headline, canonical link, bounded fair-use excerpt, and outlet attribution.';
     displayName: 'Mirrored Article';
     icon: {
       type: 'blueprint';
@@ -154,17 +184,18 @@ export interface MirroredArticle extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      attestations: $ObjectMetadata.Link<PublicationAttestation, true>;
-      datomEntries: $ObjectMetadata.Link<DatomEntry, true>;
+      attestations: $ObjectMetadata.Link<AttestationRecord, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      classifyingSection: $ObjectMetadata.Link<Section, false>;
+      datomFacts: $ObjectMetadata.Link<DatomLogEntry, true>;
       publishingOutlet: $ObjectMetadata.Link<NewsOutlet, false>;
-      routingWire: $ObjectMetadata.Link<ActorWire, false>;
-      sectionAssignments: $ObjectMetadata.Link<Section, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -182,6 +213,12 @@ export interface MirroredArticle extends $ObjectTypeDefinition {
        *   display name: 'CanonicalLink'
        */
       canonicalLink: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,9 +264,27 @@ export interface MirroredArticle extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OutletId'
+       */
+      outletId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SectionId'
+       */
+      sectionId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

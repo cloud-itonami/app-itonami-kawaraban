@@ -17,22 +17,38 @@ import type {
 
 export namespace Section {
   export type PropertyKeys =
+    | 'activeFlag'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'sectionCode'
-    | 'sectionName'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sectionLabel'
+    | 'sectionRomaji'
     | 'sortOrder'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly categorizedArticles: $SingleLinkAccessor<MirroredArticle>;
+    readonly classifiedArticles: MirroredArticle.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ActiveFlag'
+     */
+    readonly activeFlag: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -66,15 +82,27 @@ export namespace Section {
     /**
      *   property status: active
      *
-     *   display name: 'SectionCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sectionCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SectionName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sectionName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SectionLabel'
+     */
+    readonly sectionLabel: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SectionRomaji'
+     */
+    readonly sectionRomaji: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,7 +151,7 @@ export interface Section extends $ObjectTypeDefinition {
     strictProps: Section.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Section';
-    description: 'A surface (面) classification such as 政治, 経済, 国際, 社会, 文化, 科学, or スポーツ used to categorize mirrored articles.';
+    description: 'A surface (面) classification within the kawaraban taxonomy — e.g. 一面, 政治, 経済, 国際, 社会, 文化, 科学, スポーツ.';
     displayName: 'Section (面)';
     icon: {
       type: 'blueprint';
@@ -132,18 +160,30 @@ export interface Section extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      categorizedArticles: $ObjectMetadata.Link<MirroredArticle, false>;
+      classifiedArticles: $ObjectMetadata.Link<MirroredArticle, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ActiveFlag'
+       */
+      activeFlag: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -177,15 +217,27 @@ export interface Section extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SectionCode'
+       *   display name: 'OntologyVerificationState'
        */
-      sectionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SectionName'
+       *   display name: 'RepositoryAnchorId'
        */
-      sectionName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SectionLabel'
+       */
+      sectionLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SectionRomaji'
+       */
+      sectionRomaji: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

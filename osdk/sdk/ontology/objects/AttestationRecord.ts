@@ -15,31 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PublicationAttestation {
+export namespace AttestationRecord {
   export type PropertyKeys =
-    | 'attestedAt'
+    | 'articleId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isValid'
-    | 'publicKeyFingerprint'
-    | 'signature'
+    | 'mintTimestamp'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'signatureDigest'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedFlag';
 
   export interface Links {
-    readonly certifiedArticle: $SingleLinkAccessor<MirroredArticle>;
+    readonly attestedArticle: $SingleLinkAccessor<MirroredArticle>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AttestedAt'
+     *   display name: 'ArticleId'
      */
-    readonly attestedAt: $PropType['timestamp'] | undefined;
+    readonly articleId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,21 +82,27 @@ export namespace PublicationAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'IsValid'
+     *   display name: 'MintTimestamp'
      */
-    readonly isValid: $PropType['boolean'] | undefined;
+    readonly mintTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PublicKeyFingerprint'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly publicKeyFingerprint: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Signature'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly signature: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SignatureDigest'
+     */
+    readonly signatureDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -100,38 +115,44 @@ export namespace PublicationAttestation {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedFlag'
+     */
+    readonly verifiedFlag: $PropType['boolean'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PublicationAttestation, PublicationAttestation.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<AttestationRecord, AttestationRecord.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PublicationAttestation.Props = keyof PublicationAttestation.Props,
-  > = $Osdk.Instance<PublicationAttestation, OPTIONS, K>;
+    K extends keyof AttestationRecord.Props = keyof AttestationRecord.Props,
+  > = $Osdk.Instance<AttestationRecord, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PublicationAttestation.Props = keyof PublicationAttestation.Props,
+    K extends keyof AttestationRecord.Props = keyof AttestationRecord.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PublicationAttestation extends $ObjectTypeDefinition {
+export interface AttestationRecord extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PublicationAttestation';
+  apiName: 'AttestationRecord';
   primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PublicationAttestation.ObjectSet;
-    props: PublicationAttestation.Props;
-    linksType: PublicationAttestation.Links;
-    strictProps: PublicationAttestation.StrictProps;
+    objectSet: AttestationRecord.ObjectSet;
+    props: AttestationRecord.Props;
+    linksType: AttestationRecord.Links;
+    strictProps: AttestationRecord.StrictProps;
     requiredProps: 'entityId';
-    apiName: 'PublicationAttestation';
-    description: 'An Ed25519/CACAO-signed attestation certifying that a mirrored article was faithfully ingested from its source outlet.';
-    displayName: 'Publication Attestation';
+    apiName: 'AttestationRecord';
+    description: 'An Ed25519/CACAO-minted attestation binding a mirrored article to its source provenance, used for BOOTSTRAP-ATTESTATION-live-ingest verification.';
+    displayName: 'Attestation Record';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,13 +160,13 @@ export interface PublicationAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      certifiedArticle: $ObjectMetadata.Link<MirroredArticle, false>;
+      attestedArticle: $ObjectMetadata.Link<MirroredArticle, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +175,15 @@ export interface PublicationAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AttestedAt'
+       *   display name: 'ArticleId'
        */
-      attestedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      articleId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,21 +217,27 @@ export interface PublicationAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsValid'
+       *   display name: 'MintTimestamp'
        */
-      isValid: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mintTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PublicKeyFingerprint'
+       *   display name: 'OntologyVerificationState'
        */
-      publicKeyFingerprint: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Signature'
+       *   display name: 'RepositoryAnchorId'
        */
-      signature: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SignatureDigest'
+       */
+      signatureDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,8 +250,14 @@ export interface PublicationAttestation extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedFlag'
+       */
+      verifiedFlag: $PropertyDef<'boolean', 'nullable', 'single'>;
     };
-    rid: 'ri.PublicationAttestation';
+    rid: 'ri.AttestationRecord';
     status: 'ACTIVE';
     titleProperty: 'entityId';
     type: 'object';
@@ -226,13 +265,13 @@ export interface PublicationAttestation extends $ObjectTypeDefinition {
   };
 }
 
-export const PublicationAttestation = {
+export const AttestationRecord = {
   type: 'object',
-  apiName: 'PublicationAttestation',
+  apiName: 'AttestationRecord',
   osdkMetadata: $osdkMetadata,
   primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PublicationAttestation',
+    rid: 'ri.AttestationRecord',
   },
-} satisfies PublicationAttestation & { internalDoNotUseMetadata: { rid: string } } as PublicationAttestation;
+} satisfies AttestationRecord & { internalDoNotUseMetadata: { rid: string } } as AttestationRecord;

@@ -1,6 +1,5 @@
-export { assignSection } from './actions/assignSection.js';
-export { ingestMirroredArticle } from './actions/ingestMirroredArticle.js';
-export { mintPublicationAttestation } from './actions/mintPublicationAttestation.js';
-export { registerNewsOutlet } from './actions/registerNewsOutlet.js';
-export { routeActorWire } from './actions/routeActorWire.js';
-export { supersedeDatomEntry } from './actions/supersedeDatomEntry.js';
+export { activateWireRoute } from './actions/activateWireRoute.js';
+export { mintAttestation } from './actions/mintAttestation.js';
+export { mirrorArticle } from './actions/mirrorArticle.js';
+export { registerOutlet } from './actions/registerOutlet.js';
+export { validateDatomEntry } from './actions/validateDatomEntry.js';

@@ -1,357 +1,32 @@
 {
   "actionTypes": {
-    "assign-section": {
-      "apiName": "assign-section",
-      "description": "Assign a section (面) classification to a mirrored article for surface-level categorization.",
-      "displayName": "Assign Section",
+    "activate-wire-route": {
+      "apiName": "activate-wire-route",
+      "description": "Activate or deactivate an actor-to-actor wire route in the Itonami operations plane, controlling whether kawaraban forwards attributed public events to the target actor.",
+      "displayName": "Activate Wire Route",
       "operations": [
         {
-          "objectTypeApiName": "MirroredArticle",
+          "objectTypeApiName": "WireRoute",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "asOfTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "AsOfTimestamp",
-          "required": false,
-          "typeClasses": []
-        },
-        "canonicalLink": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CanonicalLink",
-          "required": true,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
+        "activeFlag": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "fairUseExcerpt": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FairUseExcerpt",
-          "required": true,
-          "typeClasses": []
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "headline": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Headline",
-          "required": true,
-          "typeClasses": []
-        },
-        "isVerified": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsVerified",
+          "displayName": "ActiveFlag",
           "required": false,
           "typeClasses": []
         },
-        "updatedAt": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "UpdatedAt",
+          "displayName": "CanonicalTargetId",
           "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.assign-section",
-      "status": "ACTIVE"
-    },
-    "ingest-mirrored-article": {
-      "apiName": "ingest-mirrored-article",
-      "description": "Append a new mirrored article entry to the Datom log from a source outlet, recording headline, canonical link, and bounded excerpt.",
-      "displayName": "Ingest Mirrored Article",
-      "operations": [
-        {
-          "objectTypeApiName": "MirroredArticle",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "asOfTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "AsOfTimestamp",
-          "required": false,
-          "typeClasses": []
-        },
-        "canonicalLink": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CanonicalLink",
-          "required": true,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "fairUseExcerpt": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FairUseExcerpt",
-          "required": true,
-          "typeClasses": []
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "headline": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Headline",
-          "required": true,
-          "typeClasses": []
-        },
-        "isVerified": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsVerified",
-          "required": false,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.ingest-mirrored-article",
-      "status": "ACTIVE"
-    },
-    "mint-publication-attestation": {
-      "apiName": "mint-publication-attestation",
-      "description": "Generate an Ed25519/CACAO-signed attestation certifying faithful ingestion of a mirrored article.",
-      "displayName": "Mint Publication Attestation",
-      "operations": [
-        {
-          "objectTypeApiName": "PublicationAttestation",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "attestedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "AttestedAt",
-          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -443,320 +118,31 @@
             }
           }
         },
-        "isValid": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsValid",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "publicKeyFingerprint": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PublicKeyFingerprint",
-          "required": true,
-          "typeClasses": []
-        },
-        "signature": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Signature",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
-        "validationDigest": {
+        "routeLabel": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ValidationDigest",
+          "displayName": "RouteLabel",
           "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.mint-publication-attestation",
-      "status": "ACTIVE"
-    },
-    "register-news-outlet": {
-      "apiName": "register-news-outlet",
-      "description": "Register a new real-world media outlet into the Kawaraban mirror pipeline with its name, URL, and activation status.",
-      "displayName": "Register News Outlet",
-      "operations": [
-        {
-          "objectTypeApiName": "NewsOutlet",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isActive": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsActive",
-          "required": false,
-          "typeClasses": []
-        },
-        "outletName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "OutletName",
-          "required": true,
-          "typeClasses": []
-        },
-        "outletUrl": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "OutletUrl",
-          "required": true,
-          "typeClasses": []
-        },
-        "registrationDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "RegistrationDate",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.register-news-outlet",
-      "status": "ACTIVE"
-    },
-    "route-actor-wire": {
-      "apiName": "route-actor-wire",
-      "description": "Route an attributed public event through an actor-to-actor wire, updating the last-routed timestamp.",
-      "displayName": "Route Actor Wire",
-      "operations": [
-        {
-          "objectTypeApiName": "ActorWire",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "lastRoutedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastRoutedAt",
-          "required": false,
           "typeClasses": []
         },
         "sourceActor": {
@@ -794,31 +180,40 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "wireProtocol": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "WireProtocol",
-          "required": true,
-          "typeClasses": []
         }
       },
-      "rid": "ri.action.route-actor-wire",
+      "rid": "ri.action.activate-wire-route",
       "status": "ACTIVE"
     },
-    "supersede-datom-entry": {
-      "apiName": "supersede-datom-entry",
-      "description": "Mark a Datom log entry as superseded by a newer assertion, preserving the append-only as-of trail.",
-      "displayName": "Supersede Datom Entry",
+    "mint-attestation": {
+      "apiName": "mint-attestation",
+      "description": "Mint an Ed25519/CACAO attestation binding a MirroredArticle to its source provenance for BOOTSTRAP-ATTESTATION-live-ingest verification.",
+      "displayName": "Mint Attestation",
       "operations": [
         {
-          "objectTypeApiName": "DatomEntry",
+          "objectTypeApiName": "AttestationRecord",
           "type": "createObject"
         }
       ],
       "parameters": {
+        "articleId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ArticleId",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -908,39 +303,39 @@
             }
           }
         },
-        "ingestedAt": {
+        "mintTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "IngestedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "isSuperseded": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsSuperseded",
-          "required": false,
-          "typeClasses": []
-        },
-        "predicate": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Predicate",
+          "displayName": "MintTimestamp",
           "required": true,
           "typeClasses": []
         },
-        "subject": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Subject",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "signatureDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SignatureDigest",
           "required": true,
           "typeClasses": []
         },
@@ -962,133 +357,707 @@
           "required": true,
           "typeClasses": []
         },
-        "value": {
+        "verifiedFlag": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "VerifiedFlag",
+          "required": false,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.mint-attestation",
+      "status": "ACTIVE"
+    },
+    "mirror-article": {
+      "apiName": "mirror-article",
+      "description": "Create a new MirroredArticle record by mirroring a real-world news article into the Datom log, capturing headline, canonical link, bounded fair-use excerpt, and outlet attribution.",
+      "displayName": "Mirror Article",
+      "operations": [
+        {
+          "objectTypeApiName": "MirroredArticle",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "asOfTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "AsOfTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalLink": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Value",
+          "displayName": "CanonicalLink",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "fairUseExcerpt": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FairUseExcerpt",
+          "required": true,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "headline": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Headline",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "outletId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OutletId",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sectionId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SectionId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
         }
       },
-      "rid": "ri.action.supersede-datom-entry",
+      "rid": "ri.action.mirror-article",
+      "status": "ACTIVE"
+    },
+    "register-outlet": {
+      "apiName": "register-outlet",
+      "description": "Register a new real-world media organization in the kawaraban registry with jurisdiction, URL, and active status metadata.",
+      "displayName": "Register Outlet",
+      "operations": [
+        {
+          "objectTypeApiName": "NewsOutlet",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "activeFlag": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "ActiveFlag",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "jurisdictionCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "JurisdictionCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "outletName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OutletName",
+          "required": true,
+          "typeClasses": []
+        },
+        "outletUrl": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OutletUrl",
+          "required": true,
+          "typeClasses": []
+        },
+        "registrationTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegistrationTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.register-outlet",
+      "status": "ACTIVE"
+    },
+    "validate-datom-entry": {
+      "apiName": "validate-datom-entry",
+      "description": "Run VALIDATE_ONLY admission checks on a Datom log entry, computing the validation digest and setting the egress posture flag.",
+      "displayName": "Validate Datom Entry",
+      "operations": [
+        {
+          "objectTypeApiName": "DatomLogEntry",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "asOfTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "AsOfTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "objectValue": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ObjectValue",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "predicate": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Predicate",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "subjectId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SubjectId",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.validate-datom-entry",
       "status": "ACTIVE"
     }
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-kawaraban under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
-    "ActorWire": {
+    "AttestationRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1097,20 +1066,21 @@
       },
       "linkTypes": [
         {
-          "apiName": "routedArticles",
-          "cardinality": "MANY",
-          "displayName": "routedArticles",
-          "linkTypeRid": "ri.ActorWire.actor-wire-routes-article.MirroredArticle",
+          "apiName": "attestedArticle",
+          "cardinality": "ONE",
+          "displayName": "attestedArticle",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.MirroredArticle.article-carries-attestation.AttestationRecord",
           "objectTypeApiName": "MirroredArticle",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "ActorWire",
+        "apiName": "AttestationRecord",
         "datasources": [],
-        "description": "A connective wire between Itonami-plane actors that routes attributed public events actor-to-actor without authoring source claims.",
-        "displayName": "Actor Wire",
+        "description": "An Ed25519/CACAO-minted attestation binding a mirrored article to its source provenance, used for BOOTSTRAP-ATTESTATION-live-ingest verification.",
+        "displayName": "Attestation Record",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1119,12 +1089,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "articleId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ArticleId",
+            "rid": "ri.AttestationRecord.articleId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AttestationRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.ActorWire.createdAt",
+            "rid": "ri.AttestationRecord.createdAt",
             "status": {
               "type": "active"
             },
@@ -1136,7 +1130,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.ActorWire.egressPermitted",
+            "rid": "ri.AttestationRecord.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1148,7 +1142,7 @@
               "type": "string"
             },
             "displayName": "EntityId",
-            "rid": "ri.ActorWire.entityId",
+            "rid": "ri.AttestationRecord.entityId",
             "status": {
               "type": "active"
             },
@@ -1160,7 +1154,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.ActorWire.executionMode",
+            "rid": "ri.AttestationRecord.executionMode",
             "status": {
               "type": "active"
             },
@@ -1172,43 +1166,55 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.ActorWire.governanceStatus",
+            "rid": "ri.AttestationRecord.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastRoutedAt": {
+          "mintTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastRoutedAt",
-            "rid": "ri.ActorWire.lastRoutedAt",
+            "displayName": "MintTimestamp",
+            "rid": "ri.AttestationRecord.mintTimestamp",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceActor": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceActor",
-            "rid": "ri.ActorWire.sourceActor",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AttestationRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "targetActor": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetActor",
-            "rid": "ri.ActorWire.targetActor",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AttestationRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "signatureDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SignatureDigest",
+            "rid": "ri.AttestationRecord.signatureDigest",
             "status": {
               "type": "active"
             },
@@ -1220,7 +1226,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.ActorWire.updatedAt",
+            "rid": "ri.AttestationRecord.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1232,19 +1238,19 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.ActorWire.validationDigest",
+            "rid": "ri.AttestationRecord.validationDigest",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "wireProtocol": {
+          "verifiedFlag": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "WireProtocol",
-            "rid": "ri.ActorWire.wireProtocol",
+            "displayName": "VerifiedFlag",
+            "rid": "ri.AttestationRecord.verifiedFlag",
             "status": {
               "type": "active"
             },
@@ -1252,16 +1258,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.ActorWire",
+        "rid": "ri.AttestationRecord",
         "status": "ACTIVE",
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "DatomEntry": {
+    "DatomLogEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1270,20 +1276,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "backingArticle",
+          "apiName": "subjectArticle",
           "cardinality": "ONE",
-          "displayName": "backingArticle",
+          "displayName": "subjectArticle",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MirroredArticle.article-backed-by-datom.DatomEntry",
+          "linkTypeRid": "ri.MirroredArticle.article-has-datom-facts.DatomLogEntry",
           "objectTypeApiName": "MirroredArticle",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "DatomEntry",
+        "apiName": "DatomLogEntry",
         "datasources": [],
-        "description": "A single append-only fact in the Kotoba Datom log representing one attributed assertion about the world.",
+        "description": "An individual append-only fact in the kotoba Datom log, recording a single as-of assertion about a mirrored entity.",
         "displayName": "Datom Log Entry",
         "icon": {
           "color": "#2D72D2",
@@ -1293,12 +1299,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "asOfTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "AsOfTimestamp",
+            "rid": "ri.DatomLogEntry.asOfTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DatomLogEntry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.DatomEntry.createdAt",
+            "rid": "ri.DatomLogEntry.createdAt",
             "status": {
               "type": "active"
             },
@@ -1310,7 +1340,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.DatomEntry.egressPermitted",
+            "rid": "ri.DatomLogEntry.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1322,7 +1352,7 @@
               "type": "string"
             },
             "displayName": "EntityId",
-            "rid": "ri.DatomEntry.entityId",
+            "rid": "ri.DatomLogEntry.entityId",
             "status": {
               "type": "active"
             },
@@ -1334,7 +1364,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.DatomEntry.executionMode",
+            "rid": "ri.DatomLogEntry.executionMode",
             "status": {
               "type": "active"
             },
@@ -1346,31 +1376,31 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.DatomEntry.governanceStatus",
+            "rid": "ri.DatomLogEntry.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ingestedAt": {
+          "objectValue": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "IngestedAt",
-            "rid": "ri.DatomEntry.ingestedAt",
+            "displayName": "ObjectValue",
+            "rid": "ri.DatomLogEntry.objectValue",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isSuperseded": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsSuperseded",
-            "rid": "ri.DatomEntry.isSuperseded",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DatomLogEntry.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1382,19 +1412,31 @@
               "type": "string"
             },
             "displayName": "Predicate",
-            "rid": "ri.DatomEntry.predicate",
+            "rid": "ri.DatomLogEntry.predicate",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "subject": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Subject",
-            "rid": "ri.DatomEntry.subject",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DatomLogEntry.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "subjectId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SubjectId",
+            "rid": "ri.DatomLogEntry.subjectId",
             "status": {
               "type": "active"
             },
@@ -1406,7 +1448,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.DatomEntry.updatedAt",
+            "rid": "ri.DatomLogEntry.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1418,19 +1460,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.DatomEntry.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "value": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Value",
-            "rid": "ri.DatomEntry.value",
+            "rid": "ri.DatomLogEntry.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1438,7 +1468,7 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.DatomEntry",
+        "rid": "ri.DatomLogEntry",
         "status": "ACTIVE",
         "titleProperty": "entityId"
       },
@@ -1447,7 +1477,7 @@
     "MirroredArticle": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1465,36 +1495,46 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "sectionAssignments",
-          "cardinality": "MANY",
-          "displayName": "sectionAssignments",
-          "linkTypeRid": "ri.MirroredArticle.article-categorized-by-section.Section",
+          "apiName": "classifyingSection",
+          "cardinality": "ONE",
+          "displayName": "classifyingSection",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.Section.section-classifies-article.MirroredArticle",
           "objectTypeApiName": "Section",
           "status": "ACTIVE"
         },
         {
-          "apiName": "datomEntries",
+          "apiName": "datomFacts",
           "cardinality": "MANY",
-          "displayName": "datomEntries",
-          "linkTypeRid": "ri.MirroredArticle.article-backed-by-datom.DatomEntry",
-          "objectTypeApiName": "DatomEntry",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "routingWire",
-          "cardinality": "ONE",
-          "displayName": "routingWire",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ActorWire.actor-wire-routes-article.MirroredArticle",
-          "objectTypeApiName": "ActorWire",
+          "displayName": "datomFacts",
+          "linkTypeRid": "ri.MirroredArticle.article-has-datom-facts.DatomLogEntry",
+          "objectTypeApiName": "DatomLogEntry",
           "status": "ACTIVE"
         },
         {
           "apiName": "attestations",
           "cardinality": "MANY",
           "displayName": "attestations",
-          "linkTypeRid": "ri.MirroredArticle.article-certified-by-attestation.PublicationAttestation",
-          "objectTypeApiName": "PublicationAttestation",
+          "linkTypeRid": "ri.MirroredArticle.article-carries-attestation.AttestationRecord",
+          "objectTypeApiName": "AttestationRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kawaraban-news-medium-to-repository-anchor.MirroredArticle",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kawaraban-news-medium-to-canonical-parent.MirroredArticle",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1502,7 +1542,7 @@
         "aliases": [],
         "apiName": "MirroredArticle",
         "datasources": [],
-        "description": "An append-only Datom-log entry mirroring a real-world news article: headline, canonical link, bounded fair-use excerpt, and originating outlet.",
+        "description": "An append-only Datom-log entry mirroring a real-world news article: headline, canonical link, bounded fair-use excerpt, and outlet attribution.",
         "displayName": "Mirrored Article",
         "icon": {
           "color": "#2D72D2",
@@ -1530,6 +1570,18 @@
             },
             "displayName": "CanonicalLink",
             "rid": "ri.MirroredArticle.canonicalLink",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MirroredArticle.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1620,12 +1672,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isVerified": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsVerified",
-            "rid": "ri.MirroredArticle.isVerified",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MirroredArticle.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "outletId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OutletId",
+            "rid": "ri.MirroredArticle.outletId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MirroredArticle.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sectionId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SectionId",
+            "rid": "ri.MirroredArticle.sectionId",
             "status": {
               "type": "active"
             },
@@ -1666,7 +1754,7 @@
     "NewsOutlet": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1681,13 +1769,21 @@
           "linkTypeRid": "ri.NewsOutlet.outlet-publishes-article.MirroredArticle",
           "objectTypeApiName": "MirroredArticle",
           "status": "ACTIVE"
+        },
+        {
+          "apiName": "wireRoutes",
+          "cardinality": "MANY",
+          "displayName": "wireRoutes",
+          "linkTypeRid": "ri.NewsOutlet.outlet-feeds-wire-route.WireRoute",
+          "objectTypeApiName": "WireRoute",
+          "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
         "apiName": "NewsOutlet",
         "datasources": [],
-        "description": "A real-world media organization whose articles are mirrored into the Kawaraban Datom log.",
+        "description": "A real-world media organization whose articles are mirrored by kawaraban. Carries outlet identity, jurisdiction, and registration metadata.",
         "displayName": "News Outlet",
         "icon": {
           "color": "#2D72D2",
@@ -1697,6 +1793,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "activeFlag": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "ActiveFlag",
+            "rid": "ri.NewsOutlet.activeFlag",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.NewsOutlet.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1757,12 +1877,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "jurisdictionCode": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsActive",
-            "rid": "ri.NewsOutlet.isActive",
+            "displayName": "JurisdictionCode",
+            "rid": "ri.NewsOutlet.jurisdictionCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.NewsOutlet.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1793,12 +1925,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "registrationDate": {
+          "registrationTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "RegistrationDate",
-            "rid": "ri.NewsOutlet.registrationDate",
+            "displayName": "RegistrationTimestamp",
+            "rid": "ri.NewsOutlet.registrationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.NewsOutlet.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1836,184 +1980,10 @@
       },
       "sharedPropertyTypeMapping": {}
     },
-    "PublicationAttestation": {
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
-      "linkTypes": [
-        {
-          "apiName": "certifiedArticle",
-          "cardinality": "ONE",
-          "displayName": "certifiedArticle",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MirroredArticle.article-certified-by-attestation.PublicationAttestation",
-          "objectTypeApiName": "MirroredArticle",
-          "status": "ACTIVE"
-        }
-      ],
-      "objectType": {
-        "aliases": [],
-        "apiName": "PublicationAttestation",
-        "datasources": [],
-        "description": "An Ed25519/CACAO-signed attestation certifying that a mirrored article was faithfully ingested from its source outlet.",
-        "displayName": "Publication Attestation",
-        "icon": {
-          "color": "#2D72D2",
-          "name": "cube",
-          "type": "blueprint"
-        },
-        "pluralDisplayName": "",
-        "primaryKey": "entityId",
-        "properties": {
-          "attestedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "AttestedAt",
-            "rid": "ri.PublicationAttestation.attestedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.PublicationAttestation.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.PublicationAttestation.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.PublicationAttestation.entityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionMode",
-            "rid": "ri.PublicationAttestation.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governanceStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.PublicationAttestation.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isValid": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsValid",
-            "rid": "ri.PublicationAttestation.isValid",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "publicKeyFingerprint": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "PublicKeyFingerprint",
-            "rid": "ri.PublicationAttestation.publicKeyFingerprint",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "signature": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Signature",
-            "rid": "ri.PublicationAttestation.signature",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.PublicationAttestation.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.PublicationAttestation.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          }
-        },
-        "rid": "ri.PublicationAttestation",
-        "status": "ACTIVE",
-        "titleProperty": "entityId"
-      },
-      "sharedPropertyTypeMapping": {}
-    },
     "Section": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2022,11 +1992,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "categorizedArticles",
-          "cardinality": "ONE",
-          "displayName": "categorizedArticles",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MirroredArticle.article-categorized-by-section.Section",
+          "apiName": "classifiedArticles",
+          "cardinality": "MANY",
+          "displayName": "classifiedArticles",
+          "linkTypeRid": "ri.Section.section-classifies-article.MirroredArticle",
           "objectTypeApiName": "MirroredArticle",
           "status": "ACTIVE"
         }
@@ -2035,7 +2004,7 @@
         "aliases": [],
         "apiName": "Section",
         "datasources": [],
-        "description": "A surface (面) classification such as 政治, 経済, 国際, 社会, 文化, 科学, or スポーツ used to categorize mirrored articles.",
+        "description": "A surface (面) classification within the kawaraban taxonomy — e.g. 一面, 政治, 経済, 国際, 社会, 文化, 科学, スポーツ.",
         "displayName": "Section (面)",
         "icon": {
           "color": "#2D72D2",
@@ -2045,6 +2014,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "activeFlag": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "ActiveFlag",
+            "rid": "ri.Section.activeFlag",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Section.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2105,24 +2098,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sectionCode": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SectionCode",
-            "rid": "ri.Section.sectionCode",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Section.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sectionName": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SectionName",
-            "rid": "ri.Section.sectionName",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Section.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sectionLabel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SectionLabel",
+            "rid": "ri.Section.sectionLabel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sectionRomaji": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SectionRomaji",
+            "rid": "ri.Section.sectionRomaji",
             "status": {
               "type": "active"
             },
@@ -2171,54 +2188,386 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "WireRoute": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "feedingOutlet",
+          "cardinality": "ONE",
+          "displayName": "feedingOutlet",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.NewsOutlet.outlet-feeds-wire-route.WireRoute",
+          "objectTypeApiName": "NewsOutlet",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "WireRoute",
+        "datasources": [],
+        "description": "An actor-to-actor wire route in the Itonami operations plane, defining how kawaraban mirrors and forwards attributed public events to downstream actors.",
+        "displayName": "Wire Route",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "entityId",
+        "properties": {
+          "activeFlag": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "ActiveFlag",
+            "rid": "ri.WireRoute.activeFlag",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WireRoute.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.WireRoute.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.WireRoute.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.WireRoute.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.WireRoute.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.WireRoute.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WireRoute.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WireRoute.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "routeLabel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RouteLabel",
+            "rid": "ri.WireRoute.routeLabel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceActor": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceActor",
+            "rid": "ri.WireRoute.sourceActor",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetActor": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetActor",
+            "rid": "ri.WireRoute.targetActor",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.WireRoute.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.WireRoute.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.WireRoute",
+        "status": "ACTIVE",
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kawarabanNewsMediumGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "kawarabanNewsMediumGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kawaraban-news-medium-to-repository-anchor.MirroredArticle",
+          "objectTypeApiName": "MirroredArticle",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kawarabanNewsMediumDomainItems",
+          "cardinality": "MANY",
+          "displayName": "kawarabanNewsMediumDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kawaraban-news-medium-to-canonical-parent.MirroredArticle",
+          "objectTypeApiName": "MirroredArticle",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiKawaraban",
-    "description": "Governed ontology for the Edo-period-inspired news medium that mirrors public events as attributed Datom-log entries across outlets, sections, and actor wires.",
+    "description": "Governed ontology for the Itonami kawaraban (瓦版) news medium, modeling mirrored public events, outlet provenance, section taxonomy, and append-only Datom-log attestation trails.",
     "displayName": "Kawaraban News Medium Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kawaraban-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

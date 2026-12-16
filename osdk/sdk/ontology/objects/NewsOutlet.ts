@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { MirroredArticle } from './MirroredArticle.js';
+import type { WireRoute } from './WireRoute.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +18,40 @@ import type {
 
 export namespace NewsOutlet {
   export type PropertyKeys =
+    | 'activeFlag'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
+    | 'jurisdictionCode'
+    | 'ontologyVerificationState'
     | 'outletName'
     | 'outletUrl'
-    | 'registrationDate'
+    | 'registrationTimestamp'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly publishedArticles: MirroredArticle.ObjectSet;
+    readonly wireRoutes: WireRoute.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ActiveFlag'
+     */
+    readonly activeFlag: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,9 +85,15 @@ export namespace NewsOutlet {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'JurisdictionCode'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly jurisdictionCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +109,15 @@ export namespace NewsOutlet {
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationDate'
+     *   display name: 'RegistrationTimestamp'
      */
-    readonly registrationDate: $PropType['timestamp'] | undefined;
+    readonly registrationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +160,7 @@ export interface NewsOutlet extends $ObjectTypeDefinition {
     strictProps: NewsOutlet.StrictProps;
     requiredProps: 'entityId';
     apiName: 'NewsOutlet';
-    description: 'A real-world media organization whose articles are mirrored into the Kawaraban Datom log.';
+    description: 'A real-world media organization whose articles are mirrored by kawaraban. Carries outlet identity, jurisdiction, and registration metadata.';
     displayName: 'News Outlet';
     icon: {
       type: 'blueprint';
@@ -139,18 +169,31 @@ export interface NewsOutlet extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       publishedArticles: $ObjectMetadata.Link<MirroredArticle, true>;
+      wireRoutes: $ObjectMetadata.Link<WireRoute, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ActiveFlag'
+       */
+      activeFlag: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,9 +227,15 @@ export interface NewsOutlet extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'JurisdictionCode'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      jurisdictionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +251,15 @@ export interface NewsOutlet extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationDate'
+       *   display name: 'RegistrationTimestamp'
        */
-      registrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      registrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

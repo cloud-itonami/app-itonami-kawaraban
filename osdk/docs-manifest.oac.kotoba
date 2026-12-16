@@ -1,0 +1,54 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-kawaraban
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.kawarabannewsmedium.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-kawaraban")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 7)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path ".github/workflows-pending/README.md")
+    (:md/role :readme)
+    (:md/bytes 1762)
+    (:md/sha256 "686c14fa01630b0f6aacecc46106ad39014b994cba0ea01e8e0eebd67925a2db"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 5560)
+    (:md/sha256 "e3465ca9d70840e1555f6ea521acbe8c2c6dc73387ac63d262c7b30a9a749fbb"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "BOOTSTRAP-ATTESTATION-live-ingest.md")
+    (:md/role :doc)
+    (:md/bytes 3863)
+    (:md/sha256 "bc75fd39b0d2ef470d59e45a5ec649a2aedc4214e4af69ae18f7761aeb9eeff0"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "MATURITY.md")
+    (:md/role :doc)
+    (:md/bytes 9791)
+    (:md/sha256 "7da9711a40acf2370c9472216a55fbcd23f747020869de9fd12ee3d091afb154"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 5761)
+    (:md/sha256 "163a9d741e0ad9fd3b3c66fc0f9db3064dcaa33e4af9269677907ddc7b74d8c5"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "data/articles/README.md")
+    (:md/role :readme)
+    (:md/bytes 1546)
+    (:md/sha256 "4009313d70e5ea976d9cdd280758684c05f278050259490c255c75940af7568a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "wasm/README.md")
+    (:md/role :readme)
+    (:md/bytes 42576)
+    (:md/sha256 "673cfa6a7513ef80d4f3ed541d575da5561d47428698aeda0c079322991934b6"))
+
+)
