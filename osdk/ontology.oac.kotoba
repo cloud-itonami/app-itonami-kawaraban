@@ -6,117 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-kawaraban")
   (:iri-base "https://itonami.cloud/ns/kawaraban-news-medium#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :kawaraban-news-medium/MirroredArticle
     (:extends [:kotoba/Resource])
-    (:implements [:kawaraban-news-medium/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kawaraban-news-medium/entityId)
-    (:required [:kawaraban-news-medium/entityId :kawaraban-news-medium/headline :kawaraban-news-medium/canonicalLink :kawaraban-news-medium/fairUseExcerpt :kawaraban-news-medium/asOfTimestamp :kawaraban-news-medium/isVerified])
-    (:invariant "Every MirroredArticle must be assigned exactly one active Section; a Section with sortOrder null is treated as unclassified.")
-    (:meaning "Governs the section (面) taxonomy used to categorize mirrored articles into Edo-period broadsheet surfaces."))
+    (:required [:kawaraban-news-medium/entityId :kawaraban-news-medium/headline :kawaraban-news-medium/canonicalLink :kawaraban-news-medium/fairUseExcerpt :kawaraban-news-medium/outletId :kawaraban-news-medium/sectionId :kawaraban-news-medium/asOfTimestamp])
+    (:invariant "Every MirroredArticle must be classified under exactly one active Section; section labels must match the canonical set (一面, 政治, 経済, 国際, 社会,")
+    (:meaning "Taxonomic classifier for section (面) assignments within the kawaraban news medium"))
 
   (class :kawaraban-news-medium/NewsOutlet
     (:extends [:kotoba/Resource])
-    (:implements [:kawaraban-news-medium/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kawaraban-news-medium/entityId)
-    (:required [:kawaraban-news-medium/entityId :kawaraban-news-medium/outletName :kawaraban-news-medium/outletUrl :kawaraban-news-medium/registrationDate :kawaraban-news-medium/isActive])
-    (:invariant "A MirroredArticle must have a non-null canonicalLink and a fairUseExcerpt shorter than 500 characters; isVerified must be false until cross-")
-    (:meaning "Ensures that mirrored articles faithfully represent source outlets without storing full body text or ruling on truth."))
+    (:required [:kawaraban-news-medium/entityId :kawaraban-news-medium/outletName :kawaraban-news-medium/outletUrl :kawaraban-news-medium/jurisdictionCode :kawaraban-news-medium/registrationTimestamp :kawaraban-news-medium/activeFlag])
+    (:invariant "A MirroredArticle cannot exist without a linked NewsOutlet; an AttestationRecord must reference exactly one MirroredArticle and carry a vali")
+    (:meaning "Cryptographic binding of mirrored content to its source outlet and attestation chain"))
 
   (class :kawaraban-news-medium/Section
     (:extends [:kotoba/Resource])
-    (:implements [:kawaraban-news-medium/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kawaraban-news-medium/entityId)
-    (:required [:kawaraban-news-medium/entityId :kawaraban-news-medium/sectionName :kawaraban-news-medium/sectionCode :kawaraban-news-medium/sortOrder])
-    (:invariant "A DatomEntry with isSuperseded=true must have at least one newer DatomEntry with the same subject and predicate; no DatomEntry may be delete")
-    (:meaning "Enforces the append-only, as-of semantics of the Kotoba Datom log underlying the Kawaraban medium."))
+    (:required [:kawaraban-news-medium/entityId :kawaraban-news-medium/sectionLabel :kawaraban-news-medium/sectionRomaji :kawaraban-news-medium/sortOrder :kawaraban-news-medium/activeFlag])
+    (:invariant "DatomLogEntry records are append-only; no existing entry may be modified or deleted, and each entry's asOfTimestamp must be monotonically no")
+    (:meaning "Immutable as-of fact log ensuring temporal integrity of the mirror pipeline"))
 
-  (class :kawaraban-news-medium/ActorWire
+  (class :kawaraban-news-medium/DatomLogEntry
     (:extends [:kotoba/Resource])
-    (:implements [:kawaraban-news-medium/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kawaraban-news-medium/entityId)
-    (:required [:kawaraban-news-medium/entityId :kawaraban-news-medium/sourceActor :kawaraban-news-medium/targetActor :kawaraban-news-medium/wireProtocol :kawaraban-news-medium/lastRoutedAt])
-    (:invariant "An ActorWire must have distinct sourceActor and targetActor values; wireProtocol must match a registered protocol identifier.")
-    (:meaning "Guarantees that actor-to-actor wires carry attributed events without authoring source claims."))
+    (:required [:kawaraban-news-medium/entityId :kawaraban-news-medium/subjectId :kawaraban-news-medium/predicate :kawaraban-news-medium/objectValue :kawaraban-news-medium/asOfTimestamp])
+    (:invariant "No object may transition to egressPermitted=true unless its executionMode is set to VALIDATE_AND_EXECUTE and its validationDigest is non-emp")
+    (:meaning "Green-Cross ADR-2608130100 enforcement boundary for outbound data flow"))
 
-  (class :kawaraban-news-medium/DatomEntry
+  (class :kawaraban-news-medium/AttestationRecord
     (:extends [:kotoba/Resource])
-    (:implements [:kawaraban-news-medium/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kawaraban-news-medium/entityId)
-    (:required [:kawaraban-news-medium/entityId :kawaraban-news-medium/subject :kawaraban-news-medium/predicate :kawaraban-news-medium/value :kawaraban-news-medium/ingestedAt :kawaraban-news-medium/isSuperseded])
-    (:invariant "A PublicationAttestation with isValid=false must not be linked to any MirroredArticle marked as verified; publicKeyFingerprint must be a 64-")
-    (:meaning "Maintains the Ed25519/CACAO attestation chain certifying faithful ingestion of mirrored content."))
+    (:required [:kawaraban-news-medium/entityId :kawaraban-news-medium/articleId :kawaraban-news-medium/signatureDigest :kawaraban-news-medium/mintTimestamp :kawaraban-news-medium/verifiedFlag])
+    (:invariant "A WireRoute must reference exactly one source and one target actor; wire routes with activeFlag=false must not carry any DatomLogEntry facts")
+    (:meaning "Actor-to-actor routing control within the Itonami operations plane"))
 
-  (class :kawaraban-news-medium/PublicationAttestation
+  (class :kawaraban-news-medium/WireRoute
     (:extends [:kotoba/Resource])
-    (:implements [:kawaraban-news-medium/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kawaraban-news-medium/entityId)
-    (:required [:kawaraban-news-medium/entityId :kawaraban-news-medium/signature :kawaraban-news-medium/publicKeyFingerprint :kawaraban-news-medium/attestedAt :kawaraban-news-medium/isValid])
+    (:required [:kawaraban-news-medium/entityId :kawaraban-news-medium/sourceActor :kawaraban-news-medium/targetActor :kawaraban-news-medium/routeLabel :kawaraban-news-medium/activeFlag])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "An Ed25519/CACAO-signed attestation certifying that a mirrored article was faithfully ingested from its source outlet."))
+    (:meaning "An actor-to-actor wire route in the Itonami operations plane, defining how kawaraban mirrors and forwards attributed public events to downstream actors."))
 
   (relation :kawaraban-news-medium/outletPublishesArticle
     (:from :kawaraban-news-medium/NewsOutlet)
     (:to :kawaraban-news-medium/MirroredArticle)
     (:foreign-key :kawaraban-news-medium/entityId))
 
-  (relation :kawaraban-news-medium/articleCategorizedBySection
-    (:from :kawaraban-news-medium/MirroredArticle)
-    (:to :kawaraban-news-medium/Section)
-    (:foreign-key :kawaraban-news-medium/entityId))
-
-  (relation :kawaraban-news-medium/articleBackedByDatom
-    (:from :kawaraban-news-medium/MirroredArticle)
-    (:to :kawaraban-news-medium/DatomEntry)
-    (:foreign-key :kawaraban-news-medium/entityId))
-
-  (relation :kawaraban-news-medium/actorWireRoutesArticle
-    (:from :kawaraban-news-medium/ActorWire)
+  (relation :kawaraban-news-medium/sectionClassifiesArticle
+    (:from :kawaraban-news-medium/Section)
     (:to :kawaraban-news-medium/MirroredArticle)
     (:foreign-key :kawaraban-news-medium/entityId))
 
-  (relation :kawaraban-news-medium/articleCertifiedByAttestation
+  (relation :kawaraban-news-medium/articleHasDatomFacts
     (:from :kawaraban-news-medium/MirroredArticle)
-    (:to :kawaraban-news-medium/PublicationAttestation)
+    (:to :kawaraban-news-medium/DatomLogEntry)
     (:foreign-key :kawaraban-news-medium/entityId))
 
-  (action :kawaraban-news-medium/ingest-mirrored-article
+  (relation :kawaraban-news-medium/articleCarriesAttestation
+    (:from :kawaraban-news-medium/MirroredArticle)
+    (:to :kawaraban-news-medium/AttestationRecord)
+    (:foreign-key :kawaraban-news-medium/entityId))
+
+  (relation :kawaraban-news-medium/outletFeedsWireRoute
+    (:from :kawaraban-news-medium/NewsOutlet)
+    (:to :kawaraban-news-medium/WireRoute)
+    (:foreign-key :kawaraban-news-medium/entityId))
+
+  (cross-relation :kawaraban-news-medium/kawarabanNewsMediumToRepositoryAnchor
+    (:from :kawaraban-news-medium/MirroredArticle)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :kawaraban-news-medium/repositoryAnchorId))
+
+  (cross-relation :kawaraban-news-medium/kawarabanNewsMediumToCanonicalParent
+    (:from :kawaraban-news-medium/MirroredArticle)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :kawaraban-news-medium/canonicalTargetId))
+
+  (action :kawaraban-news-medium/mirror-article
     (:target :kawaraban-news-medium/MirroredArticle)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Append a new mirrored article entry to the Datom log from a source outlet, recording headline, canonical link, and bounded excerpt."))
+    (:meaning "Create a new MirroredArticle record by mirroring a real-world news article into the Datom log, capturing headline, canonical link, bounded fair-use excerpt, and outlet attribution."))
 
-  (action :kawaraban-news-medium/register-news-outlet
+  (action :kawaraban-news-medium/register-outlet
     (:target :kawaraban-news-medium/NewsOutlet)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Register a new real-world media outlet into the Kawaraban mirror pipeline with its name, URL, and activation status."))
+    (:meaning "Register a new real-world media organization in the kawaraban registry with jurisdiction, URL, and active status metadata."))
 
-  (action :kawaraban-news-medium/assign-section
-    (:target :kawaraban-news-medium/MirroredArticle)
+  (action :kawaraban-news-medium/mint-attestation
+    (:target :kawaraban-news-medium/AttestationRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Assign a section (面) classification to a mirrored article for surface-level categorization."))
+    (:meaning "Mint an Ed25519/CACAO attestation binding a MirroredArticle to its source provenance for BOOTSTRAP-ATTESTATION-live-ingest verification."))
 
-  (action :kawaraban-news-medium/mint-publication-attestation
-    (:target :kawaraban-news-medium/PublicationAttestation)
+  (action :kawaraban-news-medium/validate-datom-entry
+    (:target :kawaraban-news-medium/DatomLogEntry)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Generate an Ed25519/CACAO-signed attestation certifying faithful ingestion of a mirrored article."))
+    (:meaning "Run VALIDATE_ONLY admission checks on a Datom log entry, computing the validation digest and setting the egress posture flag."))
 
-  (action :kawaraban-news-medium/route-actor-wire
-    (:target :kawaraban-news-medium/ActorWire)
+  (action :kawaraban-news-medium/activate-wire-route
+    (:target :kawaraban-news-medium/WireRoute)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Route an attributed public event through an actor-to-actor wire, updating the last-routed timestamp."))
-
-  (action :kawaraban-news-medium/supersede-datom-entry
-    (:target :kawaraban-news-medium/DatomEntry)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Mark a Datom log entry as superseded by a newer assertion, preserving the append-only as-of trail."))
+    (:meaning "Activate or deactivate an actor-to-actor wire route in the Itonami operations plane, controlling whether kawaraban forwards attributed public events to the target actor."))
 
 )

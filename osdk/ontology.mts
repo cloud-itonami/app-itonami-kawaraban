@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-kawaraban under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objMirroredArticle = defineObject({
   apiName: "MirroredArticle",
   displayName: "Mirrored Article",
   pluralDisplayName: "Mirrored Articles",
-  description: "An append-only Datom-log entry mirroring a real-world news article: headline, canonical link, bounded fair-use excerpt, and originating outlet.",
+  description: "An append-only Datom-log entry mirroring a real-world news article: headline, canonical link, bounded fair-use excerpt, and outlet attribution.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -93,12 +137,16 @@ export const objMirroredArticle = defineObject({
     headline: str(),
     canonicalLink: str(),
     fairUseExcerpt: str(),
+    outletId: str(),
+    sectionId: str(),
     asOfTimestamp: ts(),
-    isVerified: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,7 +156,7 @@ export const objNewsOutlet = defineObject({
   apiName: "NewsOutlet",
   displayName: "News Outlet",
   pluralDisplayName: "News Outlets",
-  description: "A real-world media organization whose articles are mirrored into the Kawaraban Datom log.",
+  description: "A real-world media organization whose articles are mirrored by kawaraban. Carries outlet identity, jurisdiction, and registration metadata.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -116,12 +164,16 @@ export const objNewsOutlet = defineObject({
     entityId: str(),
     outletName: str(),
     outletUrl: str(),
-    registrationDate: ts(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    jurisdictionCode: str(),
+    registrationTimestamp: ts(),
+    activeFlag: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -131,29 +183,85 @@ export const objSection = defineObject({
   apiName: "Section",
   displayName: "Section (面)",
   pluralDisplayName: "Section (面)s",
-  description: "A surface (面) classification such as 政治, 経済, 国際, 社会, 文化, 科学, or スポーツ used to categorize mirrored articles.",
+  description: "A surface (面) classification within the kawaraban taxonomy — e.g. 一面, 政治, 経済, 国際, 社会, 文化, 科学, スポーツ.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    sectionName: str(),
-    sectionCode: str(),
+    sectionLabel: str(),
+    sectionRomaji: str(),
     sortOrder: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    activeFlag: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objActorWire = defineObject({
-  apiName: "ActorWire",
-  displayName: "Actor Wire",
-  pluralDisplayName: "Actor Wires",
-  description: "A connective wire between Itonami-plane actors that routes attributed public events actor-to-actor without authoring source claims.",
+export const objDatomLogEntry = defineObject({
+  apiName: "DatomLogEntry",
+  displayName: "Datom Log Entry",
+  pluralDisplayName: "Datom Log Entrys",
+  description: "An individual append-only fact in the kotoba Datom log, recording a single as-of assertion about a mirrored entity.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    subjectId: str(),
+    predicate: str(),
+    objectValue: str(),
+    asOfTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objAttestationRecord = defineObject({
+  apiName: "AttestationRecord",
+  displayName: "Attestation Record",
+  pluralDisplayName: "Attestation Records",
+  description: "An Ed25519/CACAO-minted attestation binding a mirrored article to its source provenance, used for BOOTSTRAP-ATTESTATION-live-ingest verification.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    articleId: str(),
+    signatureDigest: str(),
+    mintTimestamp: ts(),
+    verifiedFlag: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objWireRoute = defineObject({
+  apiName: "WireRoute",
+  displayName: "Wire Route",
+  pluralDisplayName: "Wire Routes",
+  description: "An actor-to-actor wire route in the Itonami operations plane, defining how kawaraban mirrors and forwards attributed public events to downstream actors.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -161,59 +269,15 @@ export const objActorWire = defineObject({
     entityId: str(),
     sourceActor: str(),
     targetActor: str(),
-    wireProtocol: str(),
-    lastRoutedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objDatomEntry = defineObject({
-  apiName: "DatomEntry",
-  displayName: "Datom Log Entry",
-  pluralDisplayName: "Datom Log Entrys",
-  description: "A single append-only fact in the Kotoba Datom log representing one attributed assertion about the world.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    subject: str(),
-    predicate: str(),
-    value: str(),
-    ingestedAt: ts(),
-    isSuperseded: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objPublicationAttestation = defineObject({
-  apiName: "PublicationAttestation",
-  displayName: "Publication Attestation",
-  pluralDisplayName: "Publication Attestations",
-  description: "An Ed25519/CACAO-signed attestation certifying that a mirrored article was faithfully ingested from its source outlet.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    signature: str(),
-    publicKeyFingerprint: str(),
-    attestedAt: ts(),
-    isValid: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    routeLabel: str(),
+    activeFlag: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -242,77 +306,54 @@ export const linkOutletPublishesArticle = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkArticleCategorizedBySection = defineLink({
-  apiName: "articleCategorizedBySection",
+export const linkSectionClassifiesArticle = defineLink({
+  apiName: "sectionClassifiesArticle",
   one: {
-    object: objMirroredArticle,
-    metadata: {
-      apiName: "sectionAssignments",
-      displayName: "sectionAssignments",
-      pluralDisplayName: "sectionAssignments",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
     object: objSection,
     metadata: {
-      apiName: "categorizedArticles",
-      displayName: "categorizedArticles",
-      pluralDisplayName: "categorizedArticles",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkArticleBackedByDatom = defineLink({
-  apiName: "articleBackedByDatom",
-  one: {
-    object: objMirroredArticle,
-    metadata: {
-      apiName: "datomEntries",
-      displayName: "datomEntries",
-      pluralDisplayName: "datomEntries",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objDatomEntry,
-    metadata: {
-      apiName: "backingArticle",
-      displayName: "backingArticle",
-      pluralDisplayName: "backingArticle",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkActorWireRoutesArticle = defineLink({
-  apiName: "actorWireRoutesArticle",
-  one: {
-    object: objActorWire,
-    metadata: {
-      apiName: "routedArticles",
-      displayName: "routedArticles",
-      pluralDisplayName: "routedArticles",
+      apiName: "classifiedArticles",
+      displayName: "classifiedArticles",
+      pluralDisplayName: "classifiedArticles",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objMirroredArticle,
     metadata: {
-      apiName: "routingWire",
-      displayName: "routingWire",
-      pluralDisplayName: "routingWire",
+      apiName: "classifyingSection",
+      displayName: "classifyingSection",
+      pluralDisplayName: "classifyingSection",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkArticleCertifiedByAttestation = defineLink({
-  apiName: "articleCertifiedByAttestation",
+export const linkArticleHasDatomFacts = defineLink({
+  apiName: "articleHasDatomFacts",
+  one: {
+    object: objMirroredArticle,
+    metadata: {
+      apiName: "datomFacts",
+      displayName: "datomFacts",
+      pluralDisplayName: "datomFacts",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objDatomLogEntry,
+    metadata: {
+      apiName: "subjectArticle",
+      displayName: "subjectArticle",
+      pluralDisplayName: "subjectArticle",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkArticleCarriesAttestation = defineLink({
+  apiName: "articleCarriesAttestation",
   one: {
     object: objMirroredArticle,
     metadata: {
@@ -323,22 +364,91 @@ export const linkArticleCertifiedByAttestation = defineLink({
     },
   },
   toMany: {
-    object: objPublicationAttestation,
+    object: objAttestationRecord,
     metadata: {
-      apiName: "certifiedArticle",
-      displayName: "certifiedArticle",
-      pluralDisplayName: "certifiedArticle",
+      apiName: "attestedArticle",
+      displayName: "attestedArticle",
+      pluralDisplayName: "attestedArticle",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const actionIngestMirroredArticle = defineCreateObjectAction({
+export const linkOutletFeedsWireRoute = defineLink({
+  apiName: "outletFeedsWireRoute",
+  one: {
+    object: objNewsOutlet,
+    metadata: {
+      apiName: "wireRoutes",
+      displayName: "wireRoutes",
+      pluralDisplayName: "wireRoutes",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objWireRoute,
+    metadata: {
+      apiName: "feedingOutlet",
+      displayName: "feedingOutlet",
+      pluralDisplayName: "feedingOutlet",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "kawarabanNewsMediumToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "kawarabanNewsMediumGovernedRecords",
+      displayName: "kawarabanNewsMediumGovernedRecords",
+      pluralDisplayName: "kawarabanNewsMediumGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMirroredArticle,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "kawarabanNewsMediumToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "kawarabanNewsMediumDomainItems",
+      displayName: "kawarabanNewsMediumDomainItems",
+      pluralDisplayName: "kawarabanNewsMediumDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMirroredArticle,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionMirrorArticle = defineCreateObjectAction({
   objectType: objMirroredArticle,
-  apiName: "ingest-mirrored-article",
-  displayName: "Ingest Mirrored Article",
-  description: "Append a new mirrored article entry to the Datom log from a source outlet, recording headline, canonical link, and bounded excerpt.",
+  apiName: "mirror-article",
+  displayName: "Mirror Article",
+  description: "Create a new MirroredArticle record by mirroring a real-world news article into the Datom log, capturing headline, canonical link, bounded fair-use excerpt, and outlet attribution.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -353,17 +463,17 @@ export const actionIngestMirroredArticle = defineCreateObjectAction({
   },
 });
 
-export const actionRegisterNewsOutlet = defineCreateObjectAction({
+export const actionRegisterOutlet = defineCreateObjectAction({
   objectType: objNewsOutlet,
-  apiName: "register-news-outlet",
-  displayName: "Register News Outlet",
-  description: "Register a new real-world media outlet into the Kawaraban mirror pipeline with its name, URL, and activation status.",
+  apiName: "register-outlet",
+  displayName: "Register Outlet",
+  description: "Register a new real-world media organization in the kawaraban registry with jurisdiction, URL, and active status metadata.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     outletName: reqStr(),
     outletUrl: reqStr(),
-    registrationDate: reqTs(),
+    jurisdictionCode: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -372,17 +482,17 @@ export const actionRegisterNewsOutlet = defineCreateObjectAction({
   },
 });
 
-export const actionAssignSection = defineCreateObjectAction({
-  objectType: objMirroredArticle,
-  apiName: "assign-section",
-  displayName: "Assign Section",
-  description: "Assign a section (面) classification to a mirrored article for surface-level categorization.",
+export const actionMintAttestation = defineCreateObjectAction({
+  objectType: objAttestationRecord,
+  apiName: "mint-attestation",
+  displayName: "Mint Attestation",
+  description: "Mint an Ed25519/CACAO attestation binding a MirroredArticle to its source provenance for BOOTSTRAP-ATTESTATION-live-ingest verification.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    headline: reqStr(),
-    canonicalLink: reqStr(),
-    fairUseExcerpt: reqStr(),
+    articleId: reqStr(),
+    signatureDigest: reqStr(),
+    mintTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -391,17 +501,17 @@ export const actionAssignSection = defineCreateObjectAction({
   },
 });
 
-export const actionMintPublicationAttestation = defineCreateObjectAction({
-  objectType: objPublicationAttestation,
-  apiName: "mint-publication-attestation",
-  displayName: "Mint Publication Attestation",
-  description: "Generate an Ed25519/CACAO-signed attestation certifying faithful ingestion of a mirrored article.",
+export const actionValidateDatomEntry = defineCreateObjectAction({
+  objectType: objDatomLogEntry,
+  apiName: "validate-datom-entry",
+  displayName: "Validate Datom Entry",
+  description: "Run VALIDATE_ONLY admission checks on a Datom log entry, computing the validation digest and setting the egress posture flag.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    signature: reqStr(),
-    publicKeyFingerprint: reqStr(),
-    attestedAt: reqTs(),
+    subjectId: reqStr(),
+    predicate: reqStr(),
+    objectValue: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -410,36 +520,17 @@ export const actionMintPublicationAttestation = defineCreateObjectAction({
   },
 });
 
-export const actionRouteActorWire = defineCreateObjectAction({
-  objectType: objActorWire,
-  apiName: "route-actor-wire",
-  displayName: "Route Actor Wire",
-  description: "Route an attributed public event through an actor-to-actor wire, updating the last-routed timestamp.",
+export const actionActivateWireRoute = defineCreateObjectAction({
+  objectType: objWireRoute,
+  apiName: "activate-wire-route",
+  displayName: "Activate Wire Route",
+  description: "Activate or deactivate an actor-to-actor wire route in the Itonami operations plane, controlling whether kawaraban forwards attributed public events to the target actor.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     sourceActor: reqStr(),
     targetActor: reqStr(),
-    wireProtocol: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionSupersedeDatomEntry = defineCreateObjectAction({
-  objectType: objDatomEntry,
-  apiName: "supersede-datom-entry",
-  displayName: "Supersede Datom Entry",
-  description: "Mark a Datom log entry as superseded by a newer assertion, preserving the append-only as-of trail.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    subject: reqStr(),
-    predicate: reqStr(),
-    value: reqStr(),
+    routeLabel: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

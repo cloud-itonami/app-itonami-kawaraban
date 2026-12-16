@@ -15,26 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace DatomEntry {
+export namespace DatomLogEntry {
   export type PropertyKeys =
+    | 'asOfTimestamp'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'ingestedAt'
-    | 'isSuperseded'
+    | 'objectValue'
+    | 'ontologyVerificationState'
     | 'predicate'
-    | 'subject'
+    | 'repositoryAnchorId'
+    | 'subjectId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'value';
+    | 'validationDigest';
 
   export interface Links {
-    readonly backingArticle: $SingleLinkAccessor<MirroredArticle>;
+    readonly subjectArticle: $SingleLinkAccessor<MirroredArticle>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AsOfTimestamp'
+     */
+    readonly asOfTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,15 +82,15 @@ export namespace DatomEntry {
     /**
      *   property status: active
      *
-     *   display name: 'IngestedAt'
+     *   display name: 'ObjectValue'
      */
-    readonly ingestedAt: $PropType['timestamp'] | undefined;
+    readonly objectValue: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsSuperseded'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isSuperseded: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,9 +100,15 @@ export namespace DatomEntry {
     /**
      *   property status: active
      *
-     *   display name: 'Subject'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly subject: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SubjectId'
+     */
+    readonly subjectId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -101,43 +121,37 @@ export namespace DatomEntry {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Value'
-     */
-    readonly value: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<DatomEntry, DatomEntry.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<DatomLogEntry, DatomLogEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DatomEntry.Props = keyof DatomEntry.Props,
-  > = $Osdk.Instance<DatomEntry, OPTIONS, K>;
+    K extends keyof DatomLogEntry.Props = keyof DatomLogEntry.Props,
+  > = $Osdk.Instance<DatomLogEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DatomEntry.Props = keyof DatomEntry.Props,
+    K extends keyof DatomLogEntry.Props = keyof DatomLogEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface DatomEntry extends $ObjectTypeDefinition {
+export interface DatomLogEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'DatomEntry';
+  apiName: 'DatomLogEntry';
   primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: DatomEntry.ObjectSet;
-    props: DatomEntry.Props;
-    linksType: DatomEntry.Links;
-    strictProps: DatomEntry.StrictProps;
+    objectSet: DatomLogEntry.ObjectSet;
+    props: DatomLogEntry.Props;
+    linksType: DatomLogEntry.Links;
+    strictProps: DatomLogEntry.StrictProps;
     requiredProps: 'entityId';
-    apiName: 'DatomEntry';
-    description: 'A single append-only fact in the Kotoba Datom log representing one attributed assertion about the world.';
+    apiName: 'DatomLogEntry';
+    description: 'An individual append-only fact in the kotoba Datom log, recording a single as-of assertion about a mirrored entity.';
     displayName: 'Datom Log Entry';
     icon: {
       type: 'blueprint';
@@ -146,18 +160,30 @@ export interface DatomEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      backingArticle: $ObjectMetadata.Link<MirroredArticle, false>;
+      subjectArticle: $ObjectMetadata.Link<MirroredArticle, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AsOfTimestamp'
+       */
+      asOfTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,15 +217,15 @@ export interface DatomEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IngestedAt'
+       *   display name: 'ObjectValue'
        */
-      ingestedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      objectValue: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsSuperseded'
+       *   display name: 'OntologyVerificationState'
        */
-      isSuperseded: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,9 +235,15 @@ export interface DatomEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Subject'
+       *   display name: 'RepositoryAnchorId'
        */
-      subject: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SubjectId'
+       */
+      subjectId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,14 +256,8 @@ export interface DatomEntry extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Value'
-       */
-      value: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.DatomEntry';
+    rid: 'ri.DatomLogEntry';
     status: 'ACTIVE';
     titleProperty: 'entityId';
     type: 'object';
@@ -239,13 +265,13 @@ export interface DatomEntry extends $ObjectTypeDefinition {
   };
 }
 
-export const DatomEntry = {
+export const DatomLogEntry = {
   type: 'object',
-  apiName: 'DatomEntry',
+  apiName: 'DatomLogEntry',
   osdkMetadata: $osdkMetadata,
   primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.DatomEntry',
+    rid: 'ri.DatomLogEntry',
   },
-} satisfies DatomEntry & { internalDoNotUseMetadata: { rid: string } } as DatomEntry;
+} satisfies DatomLogEntry & { internalDoNotUseMetadata: { rid: string } } as DatomLogEntry;

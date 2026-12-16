@@ -8,7 +8,7 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace ingestMirroredArticle {
+export namespace mirrorArticle {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
     asOfTimestamp: {
@@ -21,6 +21,12 @@ export namespace ingestMirroredArticle {
       displayName: 'CanonicalLink';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -65,11 +71,29 @@ export namespace ingestMirroredArticle {
       nullable: false;
       type: 'string';
     };
-    isVerified: {
-      displayName: 'IsVerified';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    outletId: {
+      displayName: 'OutletId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sectionId: {
+      displayName: 'SectionId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,12 +110,14 @@ export namespace ingestMirroredArticle {
   };
 
   /**
-   * Append a new mirrored article entry to the Datom log from a source outlet, recording headline, canonical link, and bounded excerpt.
+   * Create a new MirroredArticle record by mirroring a real-world news article into the Datom log, capturing headline, canonical link, bounded fair-use excerpt, and outlet attribution.
    */
   export interface Params {
     readonly asOfTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly canonicalLink: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -107,7 +133,13 @@ export namespace ingestMirroredArticle {
 
     readonly headline: ActionParam.PrimitiveType<'string'>;
 
-    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly outletId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sectionId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,22 +149,22 @@ export namespace ingestMirroredArticle {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Append a new mirrored article entry to the Datom log from a source outlet, recording headline, canonical link, and bounded excerpt.
+     * Create a new MirroredArticle record by mirroring a real-world news article into the Datom log, capturing headline, canonical link, bounded fair-use excerpt, and outlet attribution.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: ingestMirroredArticle.Params,
+      args: mirrorArticle.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<ingestMirroredArticle.Params>,
+      args: ReadonlyArray<mirrorArticle.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Append a new mirrored article entry to the Datom log from a source outlet, recording headline, canonical link, and bounded excerpt.
+ * Create a new MirroredArticle record by mirroring a real-world news article into the Datom log, capturing headline, canonical link, bounded fair-use excerpt, and outlet attribution.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
@@ -140,6 +172,7 @@ export namespace ingestMirroredArticle {
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"timestamp">} [asOfTimestamp]
  * @param {ActionParam.PrimitiveType<"string">} canonicalLink
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
@@ -147,38 +180,41 @@ export namespace ingestMirroredArticle {
  * @param {ActionParam.PrimitiveType<"string">} fairUseExcerpt
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} headline
- * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [outletId]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [sectionId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface ingestMirroredArticle extends ActionDefinition<ingestMirroredArticle.Signatures> {
+export interface mirrorArticle extends ActionDefinition<mirrorArticle.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'ingestMirroredArticle';
-    description: 'Append a new mirrored article entry to the Datom log from a source outlet, recording headline, canonical link, and bounded excerpt.';
-    displayName: 'Ingest Mirrored Article';
+    apiName: 'mirrorArticle';
+    description: 'Create a new MirroredArticle record by mirroring a real-world news article into the Datom log, capturing headline, canonical link, bounded fair-use excerpt, and outlet attribution.';
+    displayName: 'Mirror Article';
     modifiedEntities: {
       MirroredArticle: {
         created: true;
         modified: false;
       };
     };
-    parameters: ingestMirroredArticle.ParamsDefinition;
-    rid: 'ri.action.ingest-mirrored-article';
+    parameters: mirrorArticle.ParamsDefinition;
+    rid: 'ri.action.mirror-article';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'ingest-mirrored-article';
+    unsanitizedApiName: 'mirror-article';
 
-    signatures: ingestMirroredArticle.Signatures;
+    signatures: mirrorArticle.Signatures;
   };
-  apiName: 'ingestMirroredArticle';
+  apiName: 'mirrorArticle';
   type: 'action';
-  unsanitizedApiName: 'ingest-mirrored-article';
+  unsanitizedApiName: 'mirror-article';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const ingestMirroredArticle: ingestMirroredArticle = {
-  apiName: 'ingestMirroredArticle',
+export const mirrorArticle: mirrorArticle = {
+  apiName: 'mirrorArticle',
   type: 'action',
-  unsanitizedApiName: 'ingest-mirrored-article',
+  unsanitizedApiName: 'mirror-article',
   osdkMetadata: $osdkMetadata,
 };

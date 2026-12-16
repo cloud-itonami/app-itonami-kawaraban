@@ -8,14 +8,20 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace mintPublicationAttestation {
+export namespace registerOutlet {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    attestedAt: {
-      displayName: 'AttestedAt';
+    activeFlag: {
+      displayName: 'ActiveFlag';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'boolean';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,22 +53,40 @@ export namespace mintPublicationAttestation {
       nullable: false;
       type: 'string';
     };
-    isValid: {
-      displayName: 'IsValid';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    publicKeyFingerprint: {
-      displayName: 'PublicKeyFingerprint';
+    jurisdictionCode: {
+      displayName: 'JurisdictionCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    signature: {
-      displayName: 'Signature';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    outletName: {
+      displayName: 'OutletName';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    outletUrl: {
+      displayName: 'OutletUrl';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    registrationTimestamp: {
+      displayName: 'RegistrationTimestamp';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -80,10 +104,12 @@ export namespace mintPublicationAttestation {
   };
 
   /**
-   * Generate an Ed25519/CACAO-signed attestation certifying faithful ingestion of a mirrored article.
+   * Register a new real-world media organization in the kawaraban registry with jurisdiction, URL, and active status metadata.
    */
   export interface Params {
-    readonly attestedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly activeFlag?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -95,11 +121,17 @@ export namespace mintPublicationAttestation {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isValid?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly jurisdictionCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly publicKeyFingerprint: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly signature: ActionParam.PrimitiveType<'string'>;
+    readonly outletName: ActionParam.PrimitiveType<'string'>;
+
+    readonly outletUrl: ActionParam.PrimitiveType<'string'>;
+
+    readonly registrationTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,67 +141,71 @@ export namespace mintPublicationAttestation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Generate an Ed25519/CACAO-signed attestation certifying faithful ingestion of a mirrored article.
+     * Register a new real-world media organization in the kawaraban registry with jurisdiction, URL, and active status metadata.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: mintPublicationAttestation.Params,
+      args: registerOutlet.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<mintPublicationAttestation.Params>,
+      args: ReadonlyArray<registerOutlet.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Generate an Ed25519/CACAO-signed attestation certifying faithful ingestion of a mirrored article.
+ * Register a new real-world media organization in the kawaraban registry with jurisdiction, URL, and active status metadata.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} attestedAt
+ * @param {ActionParam.PrimitiveType<"boolean">} [activeFlag]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isValid]
- * @param {ActionParam.PrimitiveType<"string">} publicKeyFingerprint
- * @param {ActionParam.PrimitiveType<"string">} signature
+ * @param {ActionParam.PrimitiveType<"string">} jurisdictionCode
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} outletName
+ * @param {ActionParam.PrimitiveType<"string">} outletUrl
+ * @param {ActionParam.PrimitiveType<"timestamp">} [registrationTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface mintPublicationAttestation extends ActionDefinition<mintPublicationAttestation.Signatures> {
+export interface registerOutlet extends ActionDefinition<registerOutlet.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'mintPublicationAttestation';
-    description: 'Generate an Ed25519/CACAO-signed attestation certifying faithful ingestion of a mirrored article.';
-    displayName: 'Mint Publication Attestation';
+    apiName: 'registerOutlet';
+    description: 'Register a new real-world media organization in the kawaraban registry with jurisdiction, URL, and active status metadata.';
+    displayName: 'Register Outlet';
     modifiedEntities: {
-      PublicationAttestation: {
+      NewsOutlet: {
         created: true;
         modified: false;
       };
     };
-    parameters: mintPublicationAttestation.ParamsDefinition;
-    rid: 'ri.action.mint-publication-attestation';
+    parameters: registerOutlet.ParamsDefinition;
+    rid: 'ri.action.register-outlet';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'mint-publication-attestation';
+    unsanitizedApiName: 'register-outlet';
 
-    signatures: mintPublicationAttestation.Signatures;
+    signatures: registerOutlet.Signatures;
   };
-  apiName: 'mintPublicationAttestation';
+  apiName: 'registerOutlet';
   type: 'action';
-  unsanitizedApiName: 'mint-publication-attestation';
+  unsanitizedApiName: 'register-outlet';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const mintPublicationAttestation: mintPublicationAttestation = {
-  apiName: 'mintPublicationAttestation',
+export const registerOutlet: registerOutlet = {
+  apiName: 'registerOutlet',
   type: 'action',
-  unsanitizedApiName: 'mint-publication-attestation',
+  unsanitizedApiName: 'register-outlet',
   osdkMetadata: $osdkMetadata,
 };

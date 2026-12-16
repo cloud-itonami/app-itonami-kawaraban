@@ -8,9 +8,21 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace supersedeDatomEntry {
+export namespace validateDatomEntry {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    asOfTimestamp: {
+      displayName: 'AsOfTimestamp';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,17 +53,17 @@ export namespace supersedeDatomEntry {
       nullable: false;
       type: 'string';
     };
-    ingestedAt: {
-      displayName: 'IngestedAt';
+    objectValue: {
+      displayName: 'ObjectValue';
       multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
+      nullable: false;
+      type: 'string';
     };
-    isSuperseded: {
-      displayName: 'IsSuperseded';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
     predicate: {
       displayName: 'Predicate';
@@ -59,8 +71,14 @@ export namespace supersedeDatomEntry {
       nullable: false;
       type: 'string';
     };
-    subject: {
-      displayName: 'Subject';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    subjectId: {
+      displayName: 'SubjectId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -77,18 +95,16 @@ export namespace supersedeDatomEntry {
       nullable: false;
       type: 'string';
     };
-    value: {
-      displayName: 'Value';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
   };
 
   /**
-   * Mark a Datom log entry as superseded by a newer assertion, preserving the append-only as-of trail.
+   * Run VALIDATE_ONLY admission checks on a Datom log entry, computing the validation digest and setting the egress posture flag.
    */
   export interface Params {
+    readonly asOfTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,86 +115,88 @@ export namespace supersedeDatomEntry {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly ingestedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly objectValue: ActionParam.PrimitiveType<'string'>;
 
-    readonly isSuperseded?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly predicate: ActionParam.PrimitiveType<'string'>;
 
-    readonly subject: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly subjectId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly value: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark a Datom log entry as superseded by a newer assertion, preserving the append-only as-of trail.
+     * Run VALIDATE_ONLY admission checks on a Datom log entry, computing the validation digest and setting the egress posture flag.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: supersedeDatomEntry.Params,
+      args: validateDatomEntry.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<supersedeDatomEntry.Params>,
+      args: ReadonlyArray<validateDatomEntry.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Mark a Datom log entry as superseded by a newer assertion, preserving the append-only as-of trail.
+ * Run VALIDATE_ONLY admission checks on a Datom log entry, computing the validation digest and setting the egress posture flag.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"timestamp">} [asOfTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [ingestedAt]
- * @param {ActionParam.PrimitiveType<"boolean">} [isSuperseded]
+ * @param {ActionParam.PrimitiveType<"string">} objectValue
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} predicate
- * @param {ActionParam.PrimitiveType<"string">} subject
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} subjectId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} value
  */
-export interface supersedeDatomEntry extends ActionDefinition<supersedeDatomEntry.Signatures> {
+export interface validateDatomEntry extends ActionDefinition<validateDatomEntry.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'supersedeDatomEntry';
-    description: 'Mark a Datom log entry as superseded by a newer assertion, preserving the append-only as-of trail.';
-    displayName: 'Supersede Datom Entry';
+    apiName: 'validateDatomEntry';
+    description: 'Run VALIDATE_ONLY admission checks on a Datom log entry, computing the validation digest and setting the egress posture flag.';
+    displayName: 'Validate Datom Entry';
     modifiedEntities: {
-      DatomEntry: {
+      DatomLogEntry: {
         created: true;
         modified: false;
       };
     };
-    parameters: supersedeDatomEntry.ParamsDefinition;
-    rid: 'ri.action.supersede-datom-entry';
+    parameters: validateDatomEntry.ParamsDefinition;
+    rid: 'ri.action.validate-datom-entry';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'supersede-datom-entry';
+    unsanitizedApiName: 'validate-datom-entry';
 
-    signatures: supersedeDatomEntry.Signatures;
+    signatures: validateDatomEntry.Signatures;
   };
-  apiName: 'supersedeDatomEntry';
+  apiName: 'validateDatomEntry';
   type: 'action';
-  unsanitizedApiName: 'supersede-datom-entry';
+  unsanitizedApiName: 'validate-datom-entry';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const supersedeDatomEntry: supersedeDatomEntry = {
-  apiName: 'supersedeDatomEntry',
+export const validateDatomEntry: validateDatomEntry = {
+  apiName: 'validateDatomEntry',
   type: 'action',
-  unsanitizedApiName: 'supersede-datom-entry',
+  unsanitizedApiName: 'validate-datom-entry',
   osdkMetadata: $osdkMetadata,
 };

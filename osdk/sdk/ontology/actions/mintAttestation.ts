@@ -8,9 +8,21 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace registerNewsOutlet {
+export namespace mintAttestation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    articleId: {
+      displayName: 'ArticleId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,29 +53,29 @@ export namespace registerNewsOutlet {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    outletName: {
-      displayName: 'OutletName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    outletUrl: {
-      displayName: 'OutletUrl';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    registrationDate: {
-      displayName: 'RegistrationDate';
+    mintTimestamp: {
+      displayName: 'MintTimestamp';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    signatureDigest: {
+      displayName: 'SignatureDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -77,12 +89,22 @@ export namespace registerNewsOutlet {
       nullable: false;
       type: 'string';
     };
+    verifiedFlag: {
+      displayName: 'VerifiedFlag';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
   };
 
   /**
-   * Register a new real-world media outlet into the Kawaraban mirror pipeline with its name, URL, and activation status.
+   * Mint an Ed25519/CACAO attestation binding a MirroredArticle to its source provenance for BOOTSTRAP-ATTESTATION-live-ingest verification.
    */
   export interface Params {
+    readonly articleId: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,83 +115,88 @@ export namespace registerNewsOutlet {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly mintTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly outletName: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly outletUrl: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly registrationDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly signatureDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly verifiedFlag?: ActionParam.PrimitiveType<'boolean'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register a new real-world media outlet into the Kawaraban mirror pipeline with its name, URL, and activation status.
+     * Mint an Ed25519/CACAO attestation binding a MirroredArticle to its source provenance for BOOTSTRAP-ATTESTATION-live-ingest verification.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: registerNewsOutlet.Params,
+      args: mintAttestation.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<registerNewsOutlet.Params>,
+      args: ReadonlyArray<mintAttestation.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Register a new real-world media outlet into the Kawaraban mirror pipeline with its name, URL, and activation status.
+ * Mint an Ed25519/CACAO attestation binding a MirroredArticle to its source provenance for BOOTSTRAP-ATTESTATION-live-ingest verification.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} articleId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"string">} outletName
- * @param {ActionParam.PrimitiveType<"string">} outletUrl
- * @param {ActionParam.PrimitiveType<"timestamp">} registrationDate
+ * @param {ActionParam.PrimitiveType<"timestamp">} mintTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} signatureDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"boolean">} [verifiedFlag]
  */
-export interface registerNewsOutlet extends ActionDefinition<registerNewsOutlet.Signatures> {
+export interface mintAttestation extends ActionDefinition<mintAttestation.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'registerNewsOutlet';
-    description: 'Register a new real-world media outlet into the Kawaraban mirror pipeline with its name, URL, and activation status.';
-    displayName: 'Register News Outlet';
+    apiName: 'mintAttestation';
+    description: 'Mint an Ed25519/CACAO attestation binding a MirroredArticle to its source provenance for BOOTSTRAP-ATTESTATION-live-ingest verification.';
+    displayName: 'Mint Attestation';
     modifiedEntities: {
-      NewsOutlet: {
+      AttestationRecord: {
         created: true;
         modified: false;
       };
     };
-    parameters: registerNewsOutlet.ParamsDefinition;
-    rid: 'ri.action.register-news-outlet';
+    parameters: mintAttestation.ParamsDefinition;
+    rid: 'ri.action.mint-attestation';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'register-news-outlet';
+    unsanitizedApiName: 'mint-attestation';
 
-    signatures: registerNewsOutlet.Signatures;
+    signatures: mintAttestation.Signatures;
   };
-  apiName: 'registerNewsOutlet';
+  apiName: 'mintAttestation';
   type: 'action';
-  unsanitizedApiName: 'register-news-outlet';
+  unsanitizedApiName: 'mint-attestation';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const registerNewsOutlet: registerNewsOutlet = {
-  apiName: 'registerNewsOutlet',
+export const mintAttestation: mintAttestation = {
+  apiName: 'mintAttestation',
   type: 'action',
-  unsanitizedApiName: 'register-news-outlet',
+  unsanitizedApiName: 'mint-attestation',
   osdkMetadata: $osdkMetadata,
 };

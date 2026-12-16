@@ -8,19 +8,19 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace assignSection {
+export namespace activateWireRoute {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    asOfTimestamp: {
-      displayName: 'AsOfTimestamp';
+    activeFlag: {
+      displayName: 'ActiveFlag';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'boolean';
     };
-    canonicalLink: {
-      displayName: 'CanonicalLink';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -47,29 +47,41 @@ export namespace assignSection {
       nullable: false;
       type: 'string';
     };
-    fairUseExcerpt: {
-      displayName: 'FairUseExcerpt';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    headline: {
-      displayName: 'Headline';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    routeLabel: {
+      displayName: 'RouteLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isVerified: {
-      displayName: 'IsVerified';
+    sourceActor: {
+      displayName: 'SourceActor';
       multiplicity: false;
-      nullable: true;
-      type: 'boolean';
+      nullable: false;
+      type: 'string';
+    };
+    targetActor: {
+      displayName: 'TargetActor';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,12 +98,12 @@ export namespace assignSection {
   };
 
   /**
-   * Assign a section (面) classification to a mirrored article for surface-level categorization.
+   * Activate or deactivate an actor-to-actor wire route in the Itonami operations plane, controlling whether kawaraban forwards attributed public events to the target actor.
    */
   export interface Params {
-    readonly asOfTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly activeFlag?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly canonicalLink: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,13 +113,17 @@ export namespace assignSection {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly fairUseExcerpt: ActionParam.PrimitiveType<'string'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly headline: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly routeLabel: ActionParam.PrimitiveType<'string'>;
+
+    readonly sourceActor: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetActor: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,68 +133,70 @@ export namespace assignSection {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Assign a section (面) classification to a mirrored article for surface-level categorization.
+     * Activate or deactivate an actor-to-actor wire route in the Itonami operations plane, controlling whether kawaraban forwards attributed public events to the target actor.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: assignSection.Params,
+      args: activateWireRoute.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<assignSection.Params>,
+      args: ReadonlyArray<activateWireRoute.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Assign a section (面) classification to a mirrored article for surface-level categorization.
+ * Activate or deactivate an actor-to-actor wire route in the Itonami operations plane, controlling whether kawaraban forwards attributed public events to the target actor.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [asOfTimestamp]
- * @param {ActionParam.PrimitiveType<"string">} canonicalLink
+ * @param {ActionParam.PrimitiveType<"boolean">} [activeFlag]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} fairUseExcerpt
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} headline
- * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} routeLabel
+ * @param {ActionParam.PrimitiveType<"string">} sourceActor
+ * @param {ActionParam.PrimitiveType<"string">} targetActor
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface assignSection extends ActionDefinition<assignSection.Signatures> {
+export interface activateWireRoute extends ActionDefinition<activateWireRoute.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'assignSection';
-    description: 'Assign a section (面) classification to a mirrored article for surface-level categorization.';
-    displayName: 'Assign Section';
+    apiName: 'activateWireRoute';
+    description: 'Activate or deactivate an actor-to-actor wire route in the Itonami operations plane, controlling whether kawaraban forwards attributed public events to the target actor.';
+    displayName: 'Activate Wire Route';
     modifiedEntities: {
-      MirroredArticle: {
+      WireRoute: {
         created: true;
         modified: false;
       };
     };
-    parameters: assignSection.ParamsDefinition;
-    rid: 'ri.action.assign-section';
+    parameters: activateWireRoute.ParamsDefinition;
+    rid: 'ri.action.activate-wire-route';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'assign-section';
+    unsanitizedApiName: 'activate-wire-route';
 
-    signatures: assignSection.Signatures;
+    signatures: activateWireRoute.Signatures;
   };
-  apiName: 'assignSection';
+  apiName: 'activateWireRoute';
   type: 'action';
-  unsanitizedApiName: 'assign-section';
+  unsanitizedApiName: 'activate-wire-route';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const assignSection: assignSection = {
-  apiName: 'assignSection',
+export const activateWireRoute: activateWireRoute = {
+  apiName: 'activateWireRoute',
   type: 'action',
-  unsanitizedApiName: 'assign-section',
+  unsanitizedApiName: 'activate-wire-route',
   osdkMetadata: $osdkMetadata,
 };
